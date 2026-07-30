@@ -1,0 +1,4 @@
+# Netlify 部署配置 —— 纯静态站点，无需构建
+[build]
+  publish = "."
+  command = ""
