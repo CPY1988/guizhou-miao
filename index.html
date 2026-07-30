@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>黔苗遗韵 · 贵州非遗苗族文化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4ECDB;
+    --cream-card:#FBF6EA;
+    --indigo:#1E3A5F;
+    --indigo-deep:#142A45;
+    --charcoal:#1A1816;
+    --case-bg:#252220;
+    --red:#C23B2B;
+    --red-bright:#D8492F;
+    --blue-step:#3A5A8C;
+    --gold:#B8924A;
+    --silver:#BFC4CC;
+    --ink:#2A1D14;
+    --brown:#5E4B38;
+    --muted:#8A6F52;
+    --cream-text:#F0E6D2;
+    --batik-desc:#C9BBA0;
+    --cross-desc:#A89B85;
+    --serif:"Noto Serif SC",serif;
+    --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --maxw:1440px;
+    --side:80px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--side);}
+
+  /* ===== Header ===== */
+  header{
+    height:80px;background:var(--cream);
+    border-bottom:1px solid rgba(41,28,18,.12);
+    position:sticky;top:0;z-index:50;
+  }
+  .nav-inner{height:80px;display:flex;align-items:center;justify-content:space-between;}
+  .logo-group{display:flex;align-items:center;gap:12px;}
+  .seal{width:44px;height:44px;border-radius:10px;background:var(--indigo);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--cream);font-family:var(--serif);font-weight:700;font-size:24px;flex:none;}
+  .brand-col{display:flex;flex-direction:column;gap:2px;}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);line-height:1;}
+  .brand-sub{font-size:9px;font-weight:500;color:var(--gold);letter-spacing:2px;}
+  nav.links{display:flex;gap:40px;align-items:center;}
+  nav.links a{font-size:16px;font-weight:500;color:var(--brown);transition:color .2s;}
+  nav.links a:hover{color:var(--red);}
+  .header-cta{display:flex;align-items:center;justify-content:center;
+    padding:11px 24px;border-radius:999px;background:var(--red);
+    color:var(--cream);font-size:15px;font-weight:500;transition:transform .2s,background .2s;}
+  .header-cta:hover{transform:translateY(-1px);background:#a8301f;}
+  .menu-btn{display:none;background:none;border:none;font-size:22px;color:var(--ink);cursor:pointer;}
+
+  /* ===== Sections base ===== */
+  section{padding:100px var(--side);}
+  .sec-head{display:flex;flex-direction:column;gap:16px;max-width:900px;}
+  .kicker{display:flex;align-items:center;gap:10px;}
+  .kicker .dot{width:10px;height:10px;border-radius:999px;flex:none;}
+  .kicker .kt{font-size:13px;font-weight:500;letter-spacing:1.5px;}
+  .sec-title{font-family:var(--serif);font-weight:700;font-size:42px;line-height:50px;color:var(--ink);}
+  .sec-desc{font-size:17px;font-weight:400;line-height:30px;color:var(--brown);max-width:900px;}
+
+  /* ===== Media (image areas) ===== */
+  .media{position:relative;overflow:hidden;}
+  .media svg.motif{position:absolute;inset:0;width:100%;height:100%;}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .m-hero{background:
+      radial-gradient(70% 60% at 35% 25%, rgba(58,90,140,.55), transparent 70%),
+      radial-gradient(90% 80% at 80% 100%, rgba(194,59,43,.30), transparent 60%),
+      linear-gradient(160deg,#274766 0%,#1E3A5F 45%,#142A45 100%);}
+  .m-embroidery{background:linear-gradient(135deg,#3a2418 0%,#2A1D14 60%,#1c130b 100%);}
+  .m-fine{background:linear-gradient(135deg,#C23B2B,#9c2c1f);}
+  .m-dots{background:linear-gradient(135deg,#3A5A8C,#5b79a8);}
+  .m-relief{background:linear-gradient(135deg,#B8924A,#8a6a2e);}
+  .m-braid{background:linear-gradient(135deg,#1E3A5F,#34557f);}
+  .m-batik{background:linear-gradient(135deg,#1b3a63 0%,#142A45 55%,#0c1d33 100%);}
+  .m-antique{background:radial-gradient(80% 80% at 50% 40%,#cfd6dd,#9aa3ad 60%,#6f7780 100%);}
+  .m-forge{background:radial-gradient(80% 80% at 50% 45%,#caa15a,#9c6b2e 60%,#5e3c18 100%);}
+  .m-market{background:linear-gradient(135deg,#2f5d57,#3d7a72 60%,#23463f 100%);}
+  .m-leaf{background:
+      radial-gradient(70% 60% at 50% 30%, rgba(184,146,74,.45), transparent 70%),
+      linear-gradient(160deg,#22375a 0%,#16263f 60%,#0e1626 100%);}
+  .m-mountain{background:linear-gradient(180deg,#e8c98f 0%,#caa15a 40%,#7a5a8a 100%);}
+  .m-river{background:linear-gradient(160deg,#bfe0d8 0%,#7fb6ad 55%,#3d6f6a 100%);}
+  .m-runway{background:radial-gradient(60% 80% at 50% 20%,#3a3530,#1A1816 70%);}
+  .m-gallery{background:linear-gradient(135deg,#2c2926,#1d1b19);}
+  .m-studio{background:linear-gradient(135deg,#e7dcc4 0%,#d3c4a3 60%,#b9a888 100%);}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;height:720px;display:flex;align-items:center;justify-content:space-between;
+    gap:56px;padding:64px var(--side);background:var(--cream);overflow:hidden;}
+  .hero-deco{position:absolute;top:-40px;right:30px;width:440px;height:440px;opacity:.1;pointer-events:none;}
+  .hero-left{width:600px;display:flex;flex-direction:column;gap:26px;z-index:2;}
+  .hero-kicker{display:flex;align-items:center;gap:10px;}
+  .hero-kicker .hd{width:12px;height:12px;background:var(--red);transform:rotate(45deg);flex:none;}
+  .hero-kicker span{font-size:13px;font-weight:500;color:var(--gold);letter-spacing:1px;}
+  .headline1{font-family:var(--serif);font-weight:700;font-size:62px;line-height:66px;color:var(--ink);}
+  .headline2{font-family:var(--serif);font-weight:700;font-size:62px;line-height:66px;color:var(--indigo);margin-top:-18px;}
+  .hero-sub{font-size:18px;line-height:30px;color:var(--brown);max-width:560px;}
+  .hero-cta{display:flex;gap:16px;align-items:center;}
+  .btn-primary{padding:14px 28px;border-radius:999px;background:var(--red);color:var(--cream);
+    font-size:16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,background .2s;}
+  .btn-primary:hover{transform:translateY(-1px);background:#a8301f;}
+  .btn-secondary{padding:14px 28px;border-radius:999px;background:var(--cream);
+    border:1px solid rgba(41,28,18,.25);color:var(--ink);font-size:16px;font-weight:500;
+    display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s;}
+  .btn-secondary:hover{border-color:rgba(41,28,18,.5);}
+  .hero-meta{font-size:14px;color:var(--muted);letter-spacing:1px;}
+  .hero-right{position:relative;width:560px;height:580px;flex:none;}
+  .hero-img{position:absolute;inset:0;border-radius:16px;overflow:hidden;}
+  .hero-cap{position:absolute;left:24px;bottom:24px;width:236px;background:var(--cream);
+    border:1px solid var(--silver);border-radius:12px;padding:16px 18px;
+    box-shadow:0 12px 24px rgba(0,0,0,.18);}
+  .hero-cap .t{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);}
+  .hero-cap .s{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  /* ===== Embroidery ===== */
+  #embroidery{background:var(--cream);padding:96px var(--side);display:flex;flex-direction:column;gap:52px;}
+  #embroidery .sec-head .dot{background:var(--red);}
+  #embroidery .sec-head .kt{color:var(--red);}
+  .emb-feature{width:100%;height:460px;border-radius:16px;overflow:hidden;}
+  .emb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .card{background:var(--cream-card);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .25s,box-shadow .25s;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(41,28,18,.12);}
+  .card .ci{width:100%;height:220px;border-radius:10px;overflow:hidden;}
+  .card .ct{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);}
+  .card .cd{font-size:14px;line-height:22px;color:var(--brown);}
+
+  /* ===== Batik ===== */
+  #batik{background:var(--indigo-deep);padding:100px var(--side);display:flex;flex-direction:column;gap:52px;}
+  #batik .sec-head .dot{background:var(--red-bright);}
+  #batik .sec-head .kt{color:var(--red-bright);}
+  #batik .sec-title{color:var(--cream-text);}
+  #batik .sec-desc{color:var(--batik-desc);}
+  .batik-main{display:flex;gap:48px;align-items:center;}
+  .batik-img{width:680px;height:480px;border-radius:16px;overflow:hidden;flex:none;}
+  .batik-right{display:flex;flex-direction:column;gap:20px;flex:1;}
+  .step{display:flex;align-items:center;gap:16px;}
+  .step .num{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    color:var(--cream-text);font-family:var(--serif);font-weight:700;font-size:15px;flex:none;}
+  .step.s1 .num{background:var(--red-bright);}
+  .step.s2 .num,.step.s3 .num,.step.s4 .num{background:var(--blue-step);}
+  .step .st{font-size:16px;color:var(--cream-text);}
+  .pull-quote{display:flex;flex-direction:column;gap:14px;padding-top:28px;}
+  .pull-quote .q{font-family:var(--serif);font-weight:700;font-size:21px;line-height:34px;color:var(--cream-text);}
+  .pull-quote .line{width:56px;height:3px;border-radius:2px;background:var(--red-bright);}
+
+  /* ===== Silver timeline ===== */
+  #silver{background:var(--cream);padding:100px var(--side);display:flex;flex-direction:column;gap:52px;}
+  #silver .sec-head .dot{background:var(--silver);}
+  #silver .sec-head .kt{color:var(--muted);}
+  .timeline{display:flex;flex-direction:column;gap:36px;}
+  .tl-item{display:flex;gap:28px;align-items:flex-start;}
+  .tl-rail{display:flex;flex-direction:column;align-items:center;flex:none;}
+  .tl-line{width:3px;flex:1;background:var(--silver);border-radius:2px;min-height:170px;}
+  .tl-dot{width:16px;height:16px;border-radius:999px;background:var(--silver);
+    border:3px solid #fff;box-shadow:0 0 0 1px var(--silver);margin-top:10px;}
+  .tl-item.last .tl-line{background:var(--red);}
+  .tl-item.last .tl-dot{width:20px;height:20px;background:var(--red);border:none;
+    box-shadow:0 4px 8px rgba(194,59,43,.4);margin-top:8px;}
+  .tl-card{background:var(--cream-card);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;flex:1;}
+  .tl-item.last .tl-card{border:1.5px solid rgba(194,59,43,.25);}
+  .tl-badge{font-size:12px;font-weight:500;letter-spacing:1px;color:var(--gold);}
+  .tl-item.last .tl-badge{color:var(--red);}
+  .tl-title{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--ink);}
+  .tl-row{display:flex;gap:16px;align-items:center;}
+  .tl-row .ti{width:160px;height:112px;border-radius:10px;overflow:hidden;flex:none;}
+  .tl-row .td{font-size:14px;line-height:22px;color:var(--brown);}
+
+  /* ===== Stories ===== */
+  #stories{background:var(--cream);padding:100px var(--side);display:flex;flex-direction:column;gap:52px;}
+  #stories .sec-head .dot{background:var(--gold);}
+  #stories .sec-head .kt{color:var(--gold);}
+  .story-feature{border-radius:18px;overflow:hidden;background:var(--cream-card);}
+  .story-feature .sf-img{width:100%;height:380px;overflow:hidden;}
+  .story-feature .sf-body{background:var(--cream-card);padding:32px 36px;display:flex;flex-direction:column;gap:16px;}
+  .story-tag{display:flex;align-items:center;gap:8px;}
+  .story-tag .td{width:6px;height:6px;border-radius:999px;background:var(--red);}
+  .story-tag span{font-size:12px;font-weight:500;letter-spacing:1px;color:var(--red);}
+  .sf-title{font-family:var(--serif);font-weight:700;font-size:28px;line-height:38px;color:var(--ink);}
+  .sf-quote{font-family:var(--serif);font-style:italic;font-size:17px;line-height:30px;color:var(--brown);}
+  .sf-excerpt{font-size:15px;line-height:26px;color:var(--brown);}
+  .stories-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .story-card{border-radius:16px;overflow:hidden;background:var(--cream-card);display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s;}
+  .story-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(41,28,18,.12);}
+  .story-card .sc-img{width:100%;height:240px;overflow:hidden;}
+  .story-card .sc-body{padding:24px 22px;display:flex;flex-direction:column;gap:12px;}
+  .sc-tag{font-size:12px;font-weight:500;letter-spacing:1px;color:var(--indigo);}
+  .sc-tag.fest{color:var(--red);}
+  .sc-title{font-family:var(--serif);font-weight:700;font-size:20px;line-height:28px;color:var(--ink);}
+  .sc-excerpt{font-size:14px;line-height:23px;color:var(--brown);}
+
+  /* ===== Crossover ===== */
+  #crossover{background:var(--charcoal);padding:100px var(--side);display:flex;flex-direction:column;gap:52px;}
+  #crossover .sec-head .dot{background:var(--red-bright);}
+  #crossover .sec-head .kt{color:var(--red-bright);}
+  #crossover .sec-title{color:var(--cream-text);}
+  #crossover .sec-desc{color:var(--cross-desc);}
+  .cross-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .case{background:var(--case-bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s;}
+  .case:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.4);}
+  .case .cc-img{width:100%;height:300px;overflow:hidden;}
+  .case .cc-body{padding:22px 24px;display:flex;flex-direction:column;gap:12px;}
+  .cc-tag{font-size:11px;font-weight:500;letter-spacing:1.5px;color:var(--red-bright);}
+  .cc-tag.blue{color:#6f93c4;}
+  .cc-tag.gold{color:var(--gold);}
+  .cc-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:28px;color:var(--cream-text);}
+  .cc-desc{font-size:14px;line-height:23px;color:var(--cross-desc);}
+
+  /* ===== Footer ===== */
+  footer{background:var(--cream);border-top:1px solid rgba(41,28,18,.15);padding:64px var(--side);display:flex;flex-direction:column;gap:44px;}
+  .foot-main{display:flex;gap:64px;align-items:flex-start;}
+  .foot-col1{display:flex;flex-direction:column;gap:18px;max-width:320px;}
+  .foot-logo{display:flex;align-items:center;gap:12px;}
+  .foot-logo .seal{width:40px;height:40px;font-size:21px;}
+  .foot-logo .fb{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);}
+  .foot-tag{font-size:14px;line-height:22px;color:var(--brown);white-space:pre-line;}
+  .foot-col{display:flex;flex-direction:column;gap:14px;}
+  .foot-col h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:0;}
+  .foot-col a{font-size:14px;color:var(--brown);transition:color .2s;}
+  .foot-col a:hover{color:var(--red);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;}
+  .foot-bottom .copy{font-size:13px;color:var(--muted);}
+  .foot-bottom .made{font-size:13px;font-weight:500;color:var(--gold);}
+
+  /* ===== Responsive ===== */
+  @media (max-width:1100px){
+    :root{--side:48px;}
+    .hero{flex-direction:column;height:auto;gap:40px;padding-top:48px;padding-bottom:48px;}
+    .hero-left{width:100%;}
+    .headline1,.headline2{font-size:48px;line-height:52px;}
+    .hero-right{width:100%;height:480px;}
+    .emb-grid{grid-template-columns:repeat(2,1fr);}
+    .cross-grid{grid-template-columns:1fr;}
+    .batik-main{flex-direction:column;align-items:stretch;}
+    .batik-img{width:100%;height:380px;}
+    .stories-row{grid-template-columns:1fr;}
+    .foot-main{flex-wrap:wrap;gap:40px;}
+  }
+  @media (max-width:720px){
+    :root{--side:24px;}
+    nav.links,.header-cta{display:none;}
+    .menu-btn{display:block;}
+    .sec-title{font-size:30px;line-height:38px;}
+    .headline1,.headline2{font-size:38px;line-height:42px;}
+    .emb-grid{grid-template-columns:1fr;}
+    .tl-item{flex-direction:column;gap:12px;}
+    .tl-rail{flex-direction:row;width:100%;}
+    .tl-line{width:100%;height:3px;min-height:0;}
+    section{padding:64px var(--side);}
+  }
+  .mobile-nav{display:none;flex-direction:column;gap:14px;padding:16px var(--side) 24px;background:var(--cream);border-bottom:1px solid rgba(41,28,18,.12);}
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{font-size:16px;color:var(--brown);}
+</style>
+</head>
+<body>
+
+<!-- ===== Reusable cultural motifs (SVG symbols) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m-drum" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="26"/><circle cx="50" cy="50" r="16"/>
+    </g>
+    <g stroke="currentColor" stroke-width="0.8" opacity="0.8">
+      <path d="M50 4 V96 M4 50 H96 M18 18 L82 82 M82 18 L18 82"/>
+    </g>
+    <circle cx="50" cy="50" r="5" fill="currentColor"/>
+    <g fill="currentColor" opacity="0.7">
+      <circle cx="50" cy="8" r="2"/><circle cx="50" cy="92" r="2"/><circle cx="8" cy="50" r="2"/><circle cx="92" cy="50" r="2"/>
+    </g>
+  </symbol>
+  <symbol id="m-floral" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M50 50 C40 38 40 22 50 14 C60 22 60 38 50 50Z"/>
+      <path d="M50 50 C62 40 78 40 86 50 C78 60 62 60 50 50Z"/>
+      <path d="M50 50 C60 62 60 78 50 86 C40 78 40 62 50 50Z"/>
+      <path d="M50 50 C38 60 22 60 14 50 C22 40 38 40 50 50Z"/>
+    </g>
+    <g fill="currentColor" opacity="0.85">
+      <circle cx="50" cy="50" r="6"/>
+      <circle cx="50" cy="20" r="3"/><circle cx="80" cy="50" r="3"/><circle cx="50" cy="80" r="3"/><circle cx="20" cy="50" r="3"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1" opacity="0.5" fill="none">
+      <path d="M20 20 q15 10 30 0 M80 20 q-15 10 -30 0 M20 80 q15 -10 30 0 M80 80 q-15 -10 -30 0"/>
+    </g>
+  </symbol>
+  <symbol id="m-fine" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g stroke="currentColor" stroke-width="0.8" opacity="0.85">
+      <path d="M0 10 L100 0 M0 22 L100 12 M0 34 L100 24 M0 46 L100 36 M0 58 L100 48 M0 70 L100 60 M0 82 L100 72 M0 94 L100 84"/>
+    </g>
+    <g stroke="currentColor" stroke-width="0.5" opacity="0.5">
+      <path d="M0 16 L100 6 M0 28 L100 18 M0 40 L100 30 M0 52 L100 42 M0 64 L100 54 M0 76 L100 66 M0 88 L100 78"/>
+    </g>
+  </symbol>
+  <symbol id="m-dots" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor">
+      <circle cx="15" cy="15" r="4"/><circle cx="35" cy="15" r="4"/><circle cx="55" cy="15" r="4"/><circle cx="75" cy="15" r="4"/><circle cx="95" cy="15" r="4"/>
+      <circle cx="15" cy="35" r="4"/><circle cx="35" cy="35" r="4"/><circle cx="55" cy="35" r="4"/><circle cx="75" cy="35" r="4"/><circle cx="95" cy="35" r="4"/>
+      <circle cx="15" cy="55" r="4"/><circle cx="35" cy="55" r="4"/><circle cx="55" cy="55" r="4"/><circle cx="75" cy="55" r="4"/><circle cx="95" cy="55" r="4"/>
+      <circle cx="15" cy="75" r="4"/><circle cx="35" cy="75" r="4"/><circle cx="55" cy="75" r="4"/><circle cx="75" cy="75" r="4"/><circle cx="95" cy="75" r="4"/>
+      <circle cx="15" cy="95" r="4"/><circle cx="35" cy="95" r="4"/><circle cx="55" cy="95" r="4"/><circle cx="75" cy="95" r="4"/><circle cx="95" cy="95" r="4"/>
+    </g>
+  </symbol>
+  <symbol id="m-relief" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.8">
+      <path d="M10 80 A40 40 0 0 1 90 80"/><path d="M20 80 A30 30 0 0 1 80 80"/><path d="M30 80 A20 20 0 0 1 70 80"/><path d="M40 80 A10 10 0 0 1 60 80"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.6">
+      <path d="M10 60 A40 40 0 0 1 90 60"/><path d="M20 60 A30 30 0 0 1 80 60"/><path d="M30 60 A20 20 0 0 1 70 60"/>
+    </g>
+  </symbol>
+  <symbol id="m-braid" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" opacity="0.85">
+      <path d="M0 30 Q25 10 50 30 T100 30"/>
+      <path d="M0 50 Q25 30 50 50 T100 50"/>
+      <path d="M0 70 Q25 50 50 70 T100 70"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5">
+      <path d="M0 40 Q25 20 50 40 T100 40"/><path d="M0 60 Q25 40 50 60 T100 60"/>
+    </g>
+  </symbol>
+  <symbol id="m-crackle" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.85">
+      <path d="M30 0 L34 25 L26 50 L38 78 L30 100"/>
+      <path d="M62 0 L58 30 L68 55 L60 82 L66 100"/>
+      <path d="M0 40 L28 44 L52 36 L78 48 L100 42"/>
+      <path d="M0 70 L30 66 L55 74 L82 64 L100 72"/>
+      <path d="M12 12 L20 30 L10 52 M88 18 L80 40 L90 60 M40 88 L52 80 L46 96"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.9">
+      <path d="M50 38 C44 30 44 22 50 18 C56 22 56 30 50 38Z"/>
+      <path d="M50 38 C56 30 56 22 50 18 C44 22 44 30 50 38Z"/>
+    </g>
+  </symbol>
+  <symbol id="m-forge" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor" opacity="0.85">
+      <path d="M30 70 L70 70 L64 82 L36 82 Z"/>
+      <rect x="46" y="40" width="8" height="30"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.8">
+      <path d="M62 30 L78 52"/>
+    </g>
+    <g fill="currentColor" opacity="0.7">
+      <circle cx="20" cy="22" r="2"/><circle cx="84" cy="30" r="2"/><circle cx="30" cy="16" r="1.6"/><circle cx="74" cy="18" r="1.6"/><circle cx="50" cy="14" r="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="m-market" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.85">
+      <path d="M15 70 V40 a20 20 0 0 1 40 0 V70 Z"/>
+      <path d="M55 70 V40 a20 20 0 0 1 40 0 V70 Z"/>
+      <path d="M35 70 V30 M75 70 V30"/>
+    </g>
+    <g fill="currentColor" opacity="0.6">
+      <circle cx="35" cy="55" r="3"/><circle cx="75" cy="55" r="3"/>
+    </g>
+  </symbol>
+  <symbol id="m-leaf" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor" opacity="0.9">
+      <path d="M50 80 C30 70 22 50 30 30 C50 36 64 50 60 72 C56 80 52 82 50 80Z"/>
+      <path d="M50 80 C70 70 78 50 70 30 C50 36 36 50 40 72 C44 80 48 82 50 80Z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8">
+      <path d="M50 78 V40 M40 60 L50 56 M60 60 L50 56 M44 50 L50 48 M56 50 L50 48"/>
+    </g>
+    <circle cx="50" cy="22" r="5" fill="currentColor" opacity="0.85"/>
+  </symbol>
+  <symbol id="m-mountain" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor" opacity="0.85">
+      <circle cx="74" cy="26" r="10" opacity="0.7"/>
+      <path d="M0 80 L26 38 L44 66 L62 30 L100 80 Z"/>
+    </g>
+    <g fill="currentColor" opacity="0.5">
+      <path d="M0 86 L20 60 L40 82 L62 56 L82 84 L100 70 L100 100 L0 100Z"/>
+    </g>
+  </symbol>
+  <symbol id="m-river" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor" opacity="0.85">
+      <circle cx="32" cy="40" r="7"/><circle cx="68" cy="40" r="7"/>
+      <path d="M26 58 q6 -10 12 0 q6 10 12 0 q6 -10 12 0 l0 8 q-6 8 -12 0 q-6 -8 -12 0 q-6 8 -12 0Z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.7">
+      <path d="M0 78 q12 -8 24 0 t24 0 t24 0 t24 0"/>
+      <path d="M0 88 q12 -8 24 0 t24 0 t24 0 t24 0"/>
+    </g>
+  </symbol>
+  <symbol id="m-runway" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="currentColor" opacity="0.18"><path d="M50 0 L20 100 L80 100 Z"/></g>
+    <g fill="currentColor" opacity="0.9">
+      <circle cx="50" cy="30" r="8"/>
+      <path d="M42 42 q8 -6 16 0 l4 30 -10 26 -10 0 -2 -26Z"/>
+      <path d="M44 48 l-12 14 4 6 10 -12 M56 48 l12 14 -4 6 -10 -12"/>
+    </g>
+    <g fill="currentColor" opacity="0.6"><path d="M50 20 l-10 -8 4 -4 8 6 8 -6 4 4Z"/></g>
+  </symbol>
+  <symbol id="m-gallery" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.7">
+      <rect x="14" y="14" width="72" height="72" rx="2"/>
+    </g>
+    <g fill="currentColor" opacity="0.85">
+      <path d="M22 76 L40 40 L52 60 L62 44 L78 76 Z"/>
+      <circle cx="64" cy="30" r="5"/>
+    </g>
+  </symbol>
+  <symbol id="m-studio" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.85">
+      <path d="M40 24 L50 16 L60 24"/><path d="M34 24 L50 36 L66 24 L66 78 L34 78 Z"/>
+    </g>
+    <g fill="currentColor" opacity="0.7"><path d="M50 44 C46 40 46 36 50 34 C54 36 54 40 50 44Z"/></g>
+  </symbol>
+  <symbol id="m-hero" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.55">
+      <circle cx="50" cy="46" r="40"/><circle cx="50" cy="46" r="30"/><circle cx="50" cy="46" r="20"/>
+      <path d="M50 6 V86 M10 46 H90 M22 18 L78 74 M78 18 L22 74"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.9">
+      <path d="M50 46 C42 36 42 26 50 20 C58 26 58 36 50 46Z"/>
+      <path d="M50 46 C58 36 58 26 50 20 C42 26 42 36 50 46Z"/>
+    </g>
+    <circle cx="50" cy="46" r="4" fill="currentColor"/>
+    <g stroke="currentColor" stroke-width="0.8" opacity="0.7">
+      <path d="M30 86 V70 M40 88 V68 M50 90 V66 M60 88 V68 M70 86 V70"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ===== Header ===== -->
+<header>
+  <div class="wrap nav-inner">
+    <div class="logo-group">
+      <div class="seal">苗</div>
+      <div class="brand-col">
+        <span class="brand-name">黔苗遗韵</span>
+        <span class="brand-sub">GUIZHOU MIAO HERITAGE</span>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#embroidery">苗绣</a>
+      <a href="#batik">蜡染</a>
+      <a href="#silver">苗银</a>
+      <a href="#stories">故事</a>
+      <a href="#crossover">跨界</a>
+    </nav>
+    <a href="#embroidery" class="header-cta">探索非遗</a>
+    <button class="menu-btn" aria-label="菜单">☰</button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#embroidery">苗绣</a>
+  <a href="#batik">蜡染</a>
+  <a href="#silver">苗银</a>
+  <a href="#stories">故事</a>
+  <a href="#crossover">跨界</a>
+</nav>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <svg class="hero-deco" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" stroke="#1E3A5F" stroke-width="2"/>
+      <circle cx="100" cy="100" r="72" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="52" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="32" stroke="#1E3A5F" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="9" fill="#1E3A5F"/>
+      <path d="M100 8 L100 192 M8 100 L192 100 M35 35 L165 165 M165 35 L35 165" stroke="#1E3A5F" stroke-width="1"/>
+    </svg>
+    <div class="hero-left">
+      <div class="hero-kicker"><span class="hd"></span><span>贵州 · 国家级非物质文化遗产</span></div>
+      <h1 class="headline1">针尖上的苗疆</h1>
+      <h1 class="headline2">银辉里的千年</h1>
+      <p class="hero-sub">走进贵州大山深处，寻访苗绣、蜡染与苗银的技艺与传说——听见千年非遗在当代时尚中的回响。</p>
+      <div class="hero-cta">
+        <a href="#embroidery" class="btn-primary">开始探索</a>
+        <a href="#stories" class="btn-secondary">观看纪录短片</a>
+      </div>
+      <p class="hero-meta">7 项国家级非遗　·　18 个苗族支系　·　千年技艺活态传承</p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img media m-hero">
+        <img class="photo" src="assets/hero.jpg" alt="佩戴苗银头饰的贵州苗族女性肖像" />
+      </div>
+      <div class="hero-cap">
+        <div class="t">苗银头饰 · 雷山控拜</div>
+        <div class="s">国家级非遗 · 银饰锻制技艺</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 苗绣 ===== -->
+  <section id="embroidery">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px;">
+      <div class="sec-head">
+        <div class="kicker"><span class="dot"></span><span class="kt">01 · 苗绣技艺</span></div>
+        <h2 class="sec-title">以针为笔，绣出千年图腾</h2>
+        <p class="sec-desc">苗族刺绣是国家级非物质文化遗产，拥有数千年历史。从破线绣的细腻到堆绣的立体，每一针都承载着苗族人对自然、祖先与信仰的诉说。黔东南、黔南、黔西南各支系风格各异，却共同编织着同一个民族的精神图谱。</p>
+      </div>
+      <div class="emb-feature media m-embroidery">
+        <img class="photo" src="assets/embroidery-feature.jpg" alt="苗绣特写：花卉凤凰蝴蝶纹样" />
+      </div>
+      <div class="emb-grid">
+        <div class="card">
+          <div class="ci media m-fine"><svg class="motif" viewBox="0 0 100 100" style="color:#F4ECDB"><use href="#m-fine"/></svg><img class="photo" src="assets/card-fine.jpg" alt="破线绣技法细节" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="ct">破线绣</div>
+          <div class="cd">将丝线劈成极细后施针，色彩过渡如水墨晕染，是苗绣中最考验功力的技法。</div>
+        </div>
+        <div class="card">
+          <div class="ci media m-dots"><svg class="motif" viewBox="0 0 100 100" style="color:#F4ECDB"><use href="#m-dots"/></svg><img class="photo" src="assets/card-dots.jpg" alt="打籽绣技法细节" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="ct">打籽绣</div>
+          <div class="cd">以线圈堆叠成粒状凸起，形似籽实散落布面，常用于花鸟轮廓的填充。</div>
+        </div>
+        <div class="card">
+          <div class="ci media m-relief"><svg class="motif" viewBox="0 0 100 100" style="color:#F4ECDB"><use href="#m-relief"/></svg><img class="photo" src="assets/card-relief.jpg" alt="堆绣技法细节" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="ct">堆绣</div>
+          <div class="cd">以丝线层层叠加形成浮雕般的立体效果，多用于服饰的领口、袖口等视觉焦点部位。</div>
+        </div>
+        <div class="card">
+          <div class="ci media m-braid"><svg class="motif" viewBox="0 0 100 100" style="color:#F4ECDB"><use href="#m-braid"/></svg><img class="photo" src="assets/card-braid.jpg" alt="辫绣技法细节" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="ct">辫绣</div>
+          <div class="cd">将丝线编成辫带状缝于底布，形成独特的线性肌理与立体感，常见于苗族盛装的装饰边饰。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 蜡染 ===== -->
+  <section id="batik">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px;">
+      <div class="sec-head">
+        <div class="kicker"><span class="dot"></span><span class="kt">02 · 蜡染技艺</span></div>
+        <h2 class="sec-title">蓝靛之魂，蜡绘天地</h2>
+        <p class="sec-desc">苗族蜡染以蜂蜡为防染剂，以铜刀蘸蜡在土布上绘制纹样，再经蓝靛浸染、沸水脱蜡，呈现出蓝白相间的独特冰裂纹。每一件蜡染都是孤品——那不可复制的裂纹，是自然参与创作的签名。</p>
+      </div>
+      <div class="batik-main">
+        <div class="batik-img media m-batik">
+          <img class="photo" src="assets/batik.jpg" alt="苗族蜡染蓝白冰纹布料" />
+        </div>
+        <div class="batik-right">
+          <div class="step s1"><div class="num">1</div><div class="st">画蜡　以铜刀蘸熔蜡，在土布上绘制纹样轮廓</div></div>
+          <div class="step s2"><div class="num">2</div><div class="st">浸染　反复浸入蓝靛染缸，层层上色</div></div>
+          <div class="step s3"><div class="num">3</div><div class="st">脱蜡　沸水煮去蜂蜡，显现白色图案与冰裂纹理</div></div>
+          <div class="step s4"><div class="num">4</div><div class="st">成品　独一无二的蓝白蜡染布，每件皆孤品</div></div>
+          <div class="pull-quote">
+            <div class="q">蜡染之美，在于裂纹——那是自然与人工共同书写的诗行。</div>
+            <div class="line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 苗银时间线 ===== -->
+  <section id="silver">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px;">
+      <div class="sec-head">
+        <div class="kicker"><span class="dot"></span><span class="kt">03 · 苗银饰演变</span></div>
+        <h2 class="sec-title">银辉流转，千年传承</h2>
+        <p class="sec-desc">苗银饰是苗族文化中最具辨识度的符号之一。从明清时期的财富象征，到当代国际时尚舞台上的东方元素，苗银的演变史就是一部活态的文化对话史。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-card">
+            <div class="tl-badge">明清时期 1368—1911</div>
+            <div class="tl-title">苗银起源：财富与身份的象征</div>
+            <div class="tl-row">
+              <div class="ti media m-antique"><svg class="motif" viewBox="0 0 100 100" style="color:#5b636c"><use href="#m-drum"/></svg><img class="photo" src="assets/tl-antique.jpg" alt="明清苗银头饰" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+              <div class="td">银饰作为家族财富的载体，纹样多取自龙凤、蝴蝶、花鸟等图腾，工艺以锻打、錾刻、拉丝为主。</div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-card">
+            <div class="tl-badge">民国至建国初 1912—1970s</div>
+            <div class="tl-title">工匠世家：古法沿袭与日常化</div>
+            <div class="tl-row">
+              <div class="ti media m-forge"><svg class="motif" viewBox="0 0 100 100" style="color:#3a2410"><use href="#m-forge"/></svg><img class="photo" src="assets/tl-forge.jpg" alt="苗族银匠在作坊锻打银饰" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+              <div class="td">银匠世家口传心授，将錾花、编丝、焊接等技艺代代相传。银饰从仪式用品逐渐走入苗族日常。</div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-card">
+            <div class="tl-badge">改革开放后 1980—2000</div>
+            <div class="tl-title">复兴浪潮：旅游驱动与新工艺融合</div>
+            <div class="tl-row">
+              <div class="ti media m-market"><svg class="motif" viewBox="0 0 100 100" style="color:#E7D9B0"><use href="#m-market"/></svg><img class="photo" src="assets/tl-market.jpg" alt="贵州村寨苗银作坊" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+              <div class="td">旅游经济催生市场需求，年轻匠人开始将传统纹样与现代设计语言结合，苗银走出大山。</div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item last">
+          <div class="tl-rail"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-card">
+            <div class="tl-badge">当代 2000—至今</div>
+            <div class="tl-title">国际舞台：非遗苗银的时尚跨界</div>
+            <div class="tl-row">
+              <div class="ti media m-runway"><svg class="motif" viewBox="0 0 100 100" style="color:#cfd6dd"><use href="#m-runway"/></svg><img class="photo" src="assets/tl-runway.jpg" alt="苗银登上国际时装周" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+              <div class="td">苗银登上国际时装周，与奢侈品牌联名、进入当代艺术收藏体系——古老技艺在全球化语境中焕发新生。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 文化故事 ===== -->
+  <section id="stories">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px;">
+      <div class="sec-head">
+        <div class="kicker"><span class="dot"></span><span class="kt">04 · 文化故事</span></div>
+        <h2 class="sec-title">山川为纸，传说成章</h2>
+        <p class="sec-desc">每一个苗族支系都有一部口传史诗。从创世神话到迁徙长歌，从节日庆典到日常歌谣——这些故事不是文字的记录，而是绣在衣上、唱在口中、戴在身上的活态记忆。</p>
+      </div>
+      <div class="story-feature">
+        <div class="sf-img media m-leaf">
+          <img class="photo" src="assets/story-butterfly.jpg" alt="苗族蝴蝶妈妈创世神话意象" />
+        </div>
+        <div class="sf-body">
+          <div class="story-tag"><span class="td"></span><span>创世神话</span></div>
+          <div class="sf-title">蝴蝶妈妈：枫木生蝶，万物之母</div>
+          <div class="sf-quote">“蝴蝶从枫心中诞生，生下十二个蛋，孵化出苗瑶人的祖先。” ——《苗族古歌·蝴蝶歌》</div>
+          <div class="sf-excerpt">在苗族的宇宙观中，蝴蝶妈妈（妹榜妹留）是万物之始。她生于枫木之心，诞下天地与人类。至今黔东南苗族仍视蝴蝶为神圣图腾，将其纹样绣于盛装、刻于银饰、绘于蜡染。</div>
+        </div>
+      </div>
+      <div class="stories-row">
+        <div class="story-card">
+          <div class="sc-img media m-mountain"><svg class="motif" viewBox="0 0 100 100" style="color:#5b3a6e"><use href="#m-mountain"/></svg><img class="photo" src="assets/story-migration.jpg" alt="苗族大迁徙穿越山岭" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="sc-body">
+            <div class="sc-tag">历史史诗</div>
+            <div class="sc-title">苗族大迁徙：五次西迁的壮歌</div>
+            <div class="sc-excerpt">从黄河流域到西南山区，苗族先民历经五次大规模迁徙。每一次离别都化作一首《迁徙古歌》，在芦笙与铜鼓声中代代传唱。银饰随族人跋涉千里，成为永不褪色的身份印记。</div>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="sc-img media m-river"><svg class="motif" viewBox="0 0 100 100" style="color:#23463f"><use href="#m-river"/></svg><img class="photo" src="assets/story-sisters.jpg" alt="苗族姊妹节对歌" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="sc-body">
+            <div class="sc-tag fest">节日庆典</div>
+            <div class="sc-title">姊妹节：以绣传情，以歌定缘</div>
+            <div class="sc-excerpt">每年农历四月至五月，黔东南苗族青年男女身着盛装聚会。姑娘们以亲手刺绣的锦帕赠予意中人，以针线代替言语，诉说最细腻的心事。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 时尚跨界 ===== -->
+  <section id="crossover">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px;">
+      <div class="sec-head">
+        <div class="kicker"><span class="dot"></span><span class="kt">05 · 时尚跨界</span></div>
+        <h2 class="sec-title">东方技艺，世界舞台</h2>
+        <p class="sec-desc">当苗绣的针法走进巴黎高定工坊，当蜡染的蓝白纹样登上米兰时装周，当苗银的锻打工艺成为当代艺术家的创作媒介——非遗不再是博物馆里的陈列，而是全球创意产业中生生不息的灵感源泉。</p>
+      </div>
+      <div class="cross-grid">
+        <div class="case">
+          <div class="cc-img media m-runway"><svg class="motif" viewBox="0 0 100 100" style="color:#cfd6dd"><use href="#m-runway"/></svg><img class="photo" src="assets/cross-runway.jpg" alt="苗银元素巴黎高定秀场" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="cc-body">
+            <div class="cc-tag">高级时装 Haute Couture</div>
+            <div class="cc-title">苗银 × 巴黎高定工坊</div>
+            <div class="cc-desc">法国高级定制工会认可苗银锻制技艺为“活态遗产”，多位巴黎高定设计师将苗银头饰元素融入2024秋冬系列。</div>
+          </div>
+        </div>
+        <div class="case">
+          <div class="cc-img media m-gallery"><svg class="motif" viewBox="0 0 100 100" style="color:#9fb6d8"><use href="#m-gallery"/></svg><img class="photo" src="assets/cross-gallery.jpg" alt="蜡染装置国际双年展" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="cc-body">
+            <div class="cc-tag blue">当代艺术 Contemporary Art</div>
+            <div class="cc-title">蜡染 × 国际双年展</div>
+            <div class="cc-desc">威尼斯双年展中国馆以“蓝白对话”为主题，展出苗族蜡染与西方抽象表现主义的跨文化对话装置，吸引超30万观众。</div>
+          </div>
+        </div>
+        <div class="case">
+          <div class="cc-img media m-studio"><svg class="motif" viewBox="0 0 100 100" style="color:#7a6a48"><use href="#m-studio"/></svg><img class="photo" src="assets/cross-studio.jpg" alt="苗绣环保奢侈品牌 Lookbook" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></div>
+          <div class="cc-body">
+            <div class="cc-tag gold">可持续时尚 Sustainable</div>
+            <div class="cc-title">苗绣 × 环保奢侈品牌</div>
+            <div class="cc-desc">欧洲环保奢侈品牌与黔东南苗绣合作社建立公平贸易合作，每件刺绣单品可追溯至具体绣娘，将千年手工艺纳入全球可持续供应链。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:44px;">
+    <div class="foot-main">
+      <div class="foot-col1">
+        <div class="foot-logo"><div class="seal">苗</div><div class="fb">黔苗遗韵</div></div>
+        <div class="foot-tag">守护非遗，传承苗韵
+以针为笔，让千年技艺在数字时代焕发新生</div>
+      </div>
+      <div class="foot-col">
+        <h4>探索非遗</h4>
+        <a href="#embroidery">苗绣技艺</a>
+        <a href="#batik">蜡染工艺</a>
+        <a href="#silver">苗银饰物</a>
+        <a href="#stories">文化故事</a>
+        <a href="#crossover">时尚跨界</a>
+      </div>
+      <div class="foot-col">
+        <h4>关于项目</h4>
+        <a href="#">项目介绍</a>
+        <a href="#">非遗保护行动</a>
+        <a href="#">合作与支持</a>
+        <a href="#">志愿者招募</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="copy">© 2026 黔苗遗韵 · 贵州非物质文化遗产数字化保护项目</div>
+      <div class="made">以针为笔，以银为墨 ——</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.menu-btn').addEventListener('click', function(){
+    document.getElementById('mobileNav').classList.toggle('open');
+  });
+  document.querySelectorAll('#mobileNav a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('mobileNav').classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
