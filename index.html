@@ -336,6 +336,9 @@
     background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2;}
   .vm-close:hover{background:rgba(255,255,255,.3);}
   .vm-note{padding:16px 20px;color:#cfd6dd;font-size:13px;text-align:center;line-height:20px;}
+  .vm-fallback{display:block;}
+  .vm-fallback img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000;}
+  .vm-fb-desc{padding:16px 20px;color:#cfd6dd;font-size:13px;line-height:20px;text-align:center;}
 
   @media (max-width:1100px){
     .video-grid,.article-grid{grid-template-columns:1fr;}
@@ -1068,6 +1071,10 @@
   <div class="vm-inner">
     <button class="vm-close" id="vmClose" aria-label="关闭">×</button>
     <video id="vmVideo" controls poster=""></video>
+    <div class="vm-fallback" id="vmFallback" style="display:none">
+      <img id="vmFbImg" src="" alt="视频封面">
+      <div class="vm-fb-desc">这部纪录短片正在筹备中，正式版本上线后将在此自动播放。<br>你也可以把视频文件放入 <b>assets/videos/</b> 目录、并在对应卡片的 <b>data-video</b> 中填写路径，即可立即生效。</div>
+    </div>
     <p class="vm-note" id="vmNote">示例占位：将正式视频文件放入 <b>assets/videos/</b> 目录，并在对应卡片的 <b>data-video</b> 中填写路径，即可在此自动播放。</p>
   </div>
 </div>
@@ -1080,21 +1087,35 @@
     a.addEventListener('click', function(){ document.getElementById('mobileNav').classList.remove('open'); });
   });
 
-  /* video lightbox */
+  /* video lightbox with graceful fallback */
   (function(){
     var modal=document.getElementById('videoModal');
     var player=document.getElementById('vmVideo');
     var note=document.getElementById('vmNote');
-    function closeModal(){ modal.classList.remove('open'); player.pause(); player.removeAttribute('src'); player.load(); }
+    var fb=document.getElementById('vmFallback');
+    var fbImg=document.getElementById('vmFbImg');
+    function closeModal(){ modal.classList.remove('open'); player.pause(); player.removeAttribute('src'); player.load(); fb.style.display='none'; }
     document.querySelectorAll('.vc-cover').forEach(function(c){
       c.addEventListener('click',function(){
         var src=c.getAttribute('data-video');
         var poster=c.getAttribute('data-poster')||'';
         player.poster=poster;
-        if(src){ player.src=src; note.style.display='none'; }
-        else { player.removeAttribute('src'); note.style.display='block'; }
+        fb.style.display='none'; fbImg.removeAttribute('src');
+        note.style.display='none';
+        if(src){
+          player.style.display='block';
+          player.onerror=function(){
+            player.style.display='none';
+            fbImg.src=poster;
+            fb.style.display='block';
+          };
+          player.src=src;
+          player.load();
+        } else {
+          player.style.display='none';
+          note.style.display='block';
+        }
         modal.classList.add('open');
-        player.load();
       });
     });
     document.getElementById('vmClose').addEventListener('click',closeModal);
