@@ -270,6 +270,76 @@
   .mobile-nav{display:none;flex-direction:column;gap:14px;padding:16px var(--side) 24px;background:var(--cream);border-bottom:1px solid rgba(41,28,18,.12);}
   .mobile-nav.open{display:flex;}
   .mobile-nav a{font-size:16px;color:var(--brown);}
+
+  /* ===== Content modules (video / article) ===== */
+  .mod-block{display:flex;flex-direction:column;gap:26px;margin-top:8px;}
+  .mod-label{display:flex;align-items:center;gap:12px;}
+  .mod-label .ml-line{width:30px;height:2px;border-radius:2px;background:var(--red);flex:none;}
+  .mod-label .ml-t{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--ink);line-height:1;}
+  .mod-label .ml-sub{font-size:12px;color:var(--muted);letter-spacing:2px;align-self:flex-end;padding-bottom:2px;}
+
+  /* video cards */
+  .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .video-card{background:var(--cream-card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s;}
+  .video-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(41,28,18,.12);}
+  .vc-cover{position:relative;height:240px;overflow:hidden;cursor:pointer;}
+  .vc-cover img{width:100%;height:100%;object-fit:cover;}
+  .vc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,42,69,.04),rgba(20,42,69,.5));}
+  .vc-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:64px;height:64px;border-radius:50%;border:none;background:rgba(194,59,43,.92);
+    color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.32);transition:transform .2s;}
+  .vc-cover:hover .vc-play{transform:translate(-50%,-50%) scale(1.08);}
+  .vc-dur{position:absolute;right:12px;bottom:12px;background:rgba(26,24,22,.78);color:#fff;
+    font-size:12px;padding:3px 8px;border-radius:6px;letter-spacing:.5px;}
+  .vc-info{padding:18px 20px;display:flex;flex-direction:column;gap:8px;}
+  .vc-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:26px;color:var(--ink);}
+  .vc-desc{font-size:14px;line-height:22px;color:var(--brown);}
+
+  /* article cards */
+  .article-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .article-card{background:var(--cream-card);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;
+    border:1px solid rgba(41,28,18,.08);transition:border-color .25s,transform .25s;cursor:pointer;}
+  .article-card:hover{border-color:rgba(194,59,43,.4);transform:translateY(-3px);}
+  .ar-tag{font-size:12px;font-weight:500;letter-spacing:1px;color:var(--red);}
+  .ar-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:30px;color:var(--ink);}
+  .ar-excerpt{font-size:14px;line-height:24px;color:var(--brown);}
+  .ar-more{font-size:14px;font-weight:500;color:var(--indigo);margin-top:2px;}
+  .ar-full{display:none;font-size:15px;line-height:28px;color:var(--ink);
+    border-top:1px dashed rgba(41,28,18,.2);padding-top:14px;margin-top:4px;}
+  .article-card.open .ar-full{display:block;}
+
+  /* dark-section adaptations */
+  #batik .mod-label .ml-t{color:var(--cream-text);}
+  #batik .mod-label .ml-line{background:var(--red-bright);}
+  #batik .video-card,#batik .article-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);}
+  #batik .vc-title,#batik .ar-title{color:var(--cream-text);}
+  #batik .vc-desc,#batik .ar-excerpt{color:var(--batik-desc);}
+  #batik .ar-tag{color:var(--red-bright);}
+  #batik .ar-full{color:var(--cream-text);border-top-color:rgba(255,255,255,.2);}
+  #crossover .mod-label .ml-t{color:var(--cream-text);}
+  #crossover .mod-label .ml-line{background:var(--red-bright);}
+  #crossover .video-card,#crossover .article-card{background:var(--case-bg);border-color:rgba(255,255,255,.1);}
+  #crossover .vc-title,#crossover .ar-title{color:var(--cream-text);}
+  #crossover .vc-desc,#crossover .ar-excerpt{color:var(--cross-desc);}
+  #crossover .ar-tag{color:var(--red-bright);}
+  #crossover .ar-full{color:var(--cream-text);border-top-color:rgba(255,255,255,.2);}
+
+  /* video lightbox */
+  .video-modal{position:fixed;inset:0;background:rgba(10,12,16,.86);display:none;
+    align-items:center;justify-content:center;z-index:200;padding:24px;}
+  .video-modal.open{display:flex;}
+  .vm-inner{width:min(880px,92vw);background:#0e1116;border-radius:16px;overflow:hidden;position:relative;}
+  .vm-inner video{width:100%;display:block;background:#000;aspect-ratio:16/9;}
+  .vm-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border:none;border-radius:50%;
+    background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2;}
+  .vm-close:hover{background:rgba(255,255,255,.3);}
+  .vm-note{padding:16px 20px;color:#cfd6dd;font-size:13px;text-align:center;line-height:20px;}
+
+  @media (max-width:1100px){
+    .video-grid,.article-grid{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
@@ -537,6 +607,58 @@
           <div class="cd">将丝线编成辫带状缝于底布，形成独特的线性肌理与立体感，常见于苗族盛装的装饰边饰。</div>
         </div>
       </div>
+
+      <!-- ===== 苗绣：纪录短片 ===== -->
+      <div class="mod-block">
+        <div class="mod-label"><span class="ml-line"></span><span class="ml-t">纪录短片</span><span class="ml-sub">SHORT VIDEOS</span></div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="vc-cover" data-video="assets/videos/embroidery-poxian.mp4" data-poster="assets/embroidery-feature.jpg">
+              <img src="assets/embroidery-feature.jpg" alt="破线绣过程纪录" />
+              <div class="vc-shade"></div>
+              <button class="vc-play" aria-label="播放">▶</button>
+              <span class="vc-dur">03:12</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">破线绣：一根丝线的七十二变</div>
+              <div class="vc-desc">跟拍雷山绣娘完成一幅破线绣蝴蝶纹的全过程，看丝线如何被劈成发丝，晕染成画。</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="vc-cover" data-video="assets/videos/embroidery-wedding.mp4" data-poster="assets/card-fine.jpg">
+              <img src="assets/card-fine.jpg" alt="苗绣盛装制作纪录" />
+              <div class="vc-shade"></div>
+              <button class="vc-play" aria-label="播放">▶</button>
+              <span class="vc-dur">04:45</span>
+            </div>
+            <div class="vc-info">
+              <div class="vc-title">盛装之下：一件苗绣嫁衣的诞生</div>
+              <div class="vc-desc">从绷布到收针，记录一件盛装的制作周期，与一位母亲给女儿备下的嫁妆心事。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 苗绣：深度阅读 ===== -->
+      <div class="mod-block">
+        <div class="mod-label"><span class="ml-line"></span><span class="ml-t">深度阅读</span><span class="ml-sub">FEATURES & STORIES</span></div>
+        <div class="article-grid">
+          <div class="article-card">
+            <div class="ar-tag">软文 · 文化解读</div>
+            <div class="ar-title">她的针线里，藏着一部无字史书</div>
+            <div class="ar-excerpt">苗族没有文字，却把整部民族史绣在了衣襟之上。蝴蝶、枫木、江河、迁徙路——每一枚纹样都是一句被针脚固定下来的古歌。</div>
+            <div class="ar-more">展开阅读 →</div>
+            <div class="ar-full">苗绣被誉为"穿在身上的史书"。在没有本民族文字的漫长岁月里，苗族人用丝线记录下创世、迁徙与信仰。一位绣娘从七八岁开始学针，穷其一生往往也只能掌握几种针法。当我们凝视一件盛装，看到的不是装饰，而是一卷可被穿戴的史诗——它不写在纸上，却比纸更经得起山风的翻阅。</div>
+          </div>
+          <div class="article-card">
+            <div class="ar-tag">匠人故事</div>
+            <div class="ar-title">绣娘阿朵：把日子绣成画</div>
+            <div class="ar-excerpt">清晨六点，阿朵已经在窗前绷好了一块土布。她说，绣花不是为了卖钱，是怕那些老纹样，在自己这代断了。</div>
+            <div class="ar-more">展开阅读 →</div>
+            <div class="ar-full">阿朵今年四十三岁，是村里带徒弟最多的绣娘。农忙时下田，农闲时绣花，一副盛装往往要绣上大半年。她把孙女的名字、村口的枫树、还有听来的古歌都绣进了布里。"机器绣得快，可绣不出手心的温度，"她笑着说，"我只是不想让这些花，来年开在别人地里。"</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -560,6 +682,58 @@
           <div class="pull-quote">
             <div class="q">蜡染之美，在于裂纹——那是自然与人工共同书写的诗行。</div>
             <div class="line"></div>
+          </div>
+        </div>
+
+        <!-- ===== 蜡染：纪录短片 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">纪录短片</span><span class="ml-sub">SHORT VIDEOS</span></div>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/batik-crackle.mp4" data-poster="assets/batik.jpg">
+                <img src="assets/batik.jpg" alt="蜡染冰裂纹解密" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">02:58</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">蓝与白之间：蜡染的冰裂纹从何而来</div>
+                <div class="vc-desc">解密蜡染最迷人的"意外"——冰裂纹如何在脱蜡与折叠间自然生成，每一件都不可复制。</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/batik-indigo.mp4" data-poster="assets/batik.jpg">
+                <img src="assets/batik.jpg" alt="蓝靛染缸四季" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">03:40</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">一缸蓝靛的四季</div>
+                <div class="vc-desc">蓝靛染缸是有生命的。跟拍一位守缸人，看一缸染料如何随节气呼吸、由绿转蓝。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 蜡染：深度阅读 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">深度阅读</span><span class="ml-sub">FEATURES & STORIES</span></div>
+          <div class="article-grid">
+            <div class="article-card">
+              <div class="ar-tag">软文 · 文化解读</div>
+              <div class="ar-title">蜡染不只是一个纹样，是一种世界观</div>
+              <div class="ar-excerpt">为何苗族人偏爱的不是工整对称，而是看似"随意"的冰裂？答案藏在与自然共处的千年智慧里。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">蜡染的纹样多取自自然：蝴蝶、鸟雀、鱼虫、星辰。苗族先民不追求工业式的精确，反而拥抱蜡与染碰撞出的偶然。他们认为，真正的美应当留有手与自然的痕迹。这种"不完美的美学"，恰是蜡染穿越千年仍动人的原因——它承认人的限度，也尊重物的脾气。</div>
+            </div>
+            <div class="article-card">
+              <div class="ar-tag">匠人故事</div>
+              <div class="ar-title">守缸人：与时间慢慢熬一缸蓝</div>
+              <div class="ar-excerpt">"缸比人倔，"老杨说，"你急它就不蓝。得顺着它，像哄一个老伙计。"</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">老杨守着祖传的三口大缸，最老的已经用了四十年。蓝靛的发酵全凭经验：温度、时间、米酒的比例，差一点颜色就发暗。年轻人嫌慢，他却不慌——"好看的颜色急不出来。这缸蓝，是拿一年一年喂出来的。"</div>
+            </div>
           </div>
         </div>
       </div>
@@ -619,6 +793,58 @@
             </div>
           </div>
         </div>
+
+        <!-- ===== 苗银：纪录短片 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">纪录短片</span><span class="ml-sub">SHORT VIDEOS</span></div>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/silver-forge.mp4" data-poster="assets/tl-forge.jpg">
+                <img src="assets/tl-forge.jpg" alt="苗银锻制过程" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">05:10</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">一锤一錾：苗银头饰的诞生</div>
+                <div class="vc-desc">走进雷山控拜银匠村，看一块银锭如何经熔、锤、錾、焊，化作盛装上的星辰。</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/silver-family.mp4" data-poster="assets/tl-antique.jpg">
+                <img src="assets/tl-antique.jpg" alt="银匠世家传承" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">03:30</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">银匠世家：第四代的手艺</div>
+                <div class="vc-desc">从祖父的锤声里长大，一位"90后"银匠讲述家族四代人与一炉火的故事。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 苗银：深度阅读 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">深度阅读</span><span class="ml-sub">FEATURES & STORIES</span></div>
+          <div class="article-grid">
+            <div class="article-card">
+              <div class="ar-tag">软文 · 科普</div>
+              <div class="ar-title">苗银不是银？聊聊"苗银"的千年误会</div>
+              <div class="ar-excerpt">市面所见的"苗银"多为铜锡合金。它为何仍被奉为珍宝？答案不在材质，在意义。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">严格说，传统苗银含银量并不高，多为白铜与锡的合金。但这毫不妨碍它在苗族文化里的分量——银是洁净、辟邪与财富的双重象征。节日里一身银饰叮当作响，是姑娘最体面的盛装。今天，匠人也在恢复高银配方，让"苗银"在名称与成色之间，重新找到平衡。</div>
+            </div>
+            <div class="article-card">
+              <div class="ar-tag">软文 · 文化</div>
+              <div class="ar-title">当银饰成为史诗：苗族人为何"以银为衣"</div>
+              <div class="ar-excerpt">在没有文字的年代，银饰是随身携带的史册，记录着家族的迁徙、信仰与荣耀。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">苗族人把对历史的记忆"穿戴"在身上：银角的造型暗合祖先的牛图腾，银片的层叠对应家族的谱系。盛装一上身，便是一座移动的博物馆。时至今日，每逢鼓藏节，村中长者仍会逐一为后辈佩戴银饰——那不是装饰，而是一场无声的传承仪式。</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -659,6 +885,58 @@
             <div class="sc-excerpt">每年农历四月至五月，黔东南苗族青年男女身着盛装聚会。姑娘们以亲手刺绣的锦帕赠予意中人，以针线代替言语，诉说最细腻的心事。</div>
           </div>
         </div>
+
+        <!-- ===== 文化故事：纪录短片 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">纪录短片</span><span class="ml-sub">SHORT VIDEOS</span></div>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/story-butterfly.mp4" data-poster="assets/story-butterfly.jpg">
+                <img src="assets/story-butterfly.jpg" alt="蝴蝶妈妈创世神话短片" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">02:40</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">蝴蝶妈妈的十二个蛋</div>
+                <div class="vc-desc">以动画与实景交织，演绎苗族创世神话——枫木生蝶，万物自此开始。</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/story-sisters.mp4" data-poster="assets/story-sisters.jpg">
+                <img src="assets/story-sisters.jpg" alt="姊妹节纪录" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">03:20</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">姊妹节的这一天</div>
+                <div class="vc-desc">跟随一位姑娘从清晨梳妆到夜场对歌，记录属于苗家女儿的专属节日。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 文化故事：深度阅读 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">深度阅读</span><span class="ml-sub">FEATURES & STORIES</span></div>
+          <div class="article-grid">
+            <div class="article-card">
+              <div class="ar-tag">软文 · 文化解读</div>
+              <div class="ar-title">读一首写在衣上的史诗</div>
+              <div class="ar-excerpt">苗绣的纹样不是装饰，而是一套没有被写下来的文字——每一针都在"书写"。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">苗族古歌里唱："画在衣上的，就是记在心里的。"蝴蝶、鱼、龙、枫叶，每一种纹样都有对应的古歌与传说。一位老人能从孙女的衣角读出她属于哪个支系、祖籍何方。当文字缺席，艺术便成了记忆的容器——这或许正是非遗最动人的地方：它让历史不用靠纸，靠一代代人亲手缝进布里。</div>
+            </div>
+            <div class="article-card">
+              <div class="ar-tag">软文 · 节庆</div>
+              <div class="ar-title">芦笙响起时，山就醒了</div>
+              <div class="ar-excerpt">苗年的第一缕芦笙，是唤醒群山的信号。男女老少循声而来，把一年最盛的欢喜穿在身上。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">在黔东南，芦笙不只是乐器，更是节令的钟。苗年一到，寨老吹响第一曲，整座山梁便活了过来：踩山、跳月、对歌、换带。盛装在这一天不再是橱窗里的展品，而是流动在人群里的星河。许多年轻人平日在外务工，唯独苗年必归——"芦笙一响，脚就忍不住往家走。"</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -694,6 +972,58 @@
             <div class="cc-tag gold">可持续时尚 Sustainable</div>
             <div class="cc-title">苗绣 × 环保奢侈品牌</div>
             <div class="cc-desc">欧洲环保奢侈品牌与黔东南苗绣合作社建立公平贸易合作，每件刺绣单品可追溯至具体绣娘，将千年手工艺纳入全球可持续供应链。</div>
+          </div>
+        </div>
+
+        <!-- ===== 时尚跨界：纪录短片 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">纪录短片</span><span class="ml-sub">SHORT VIDEOS</span></div>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/cross-journey.mp4" data-poster="assets/cross-runway.jpg">
+                <img src="assets/cross-runway.jpg" alt="从雷山到巴黎的苗银旅程" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">04:20</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">从雷山到巴黎：一件苗银的旅程</div>
+                <div class="vc-desc">跟拍一件苗银头饰从控拜村作坊出发，登上国际时装周 T 台的全程。</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="vc-cover" data-video="assets/videos/cross-atelier.mp4" data-poster="assets/cross-studio.jpg">
+                <img src="assets/cross-studio.jpg" alt="高定工坊与苗绣合作" />
+                <div class="vc-shade"></div>
+                <button class="vc-play" aria-label="播放">▶</button>
+                <span class="vc-dur">03:05</span>
+              </div>
+              <div class="vc-info">
+                <div class="vc-title">当高定遇见苗绣</div>
+                <div class="vc-desc">巴黎工坊里的绣娘与贵州绣娘视频连线，两双手隔着时差，绣同一片叶子。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 时尚跨界：深度阅读 ===== -->
+        <div class="mod-block">
+          <div class="mod-label"><span class="ml-line"></span><span class="ml-t">深度阅读</span><span class="ml-sub">FEATURES & STORIES</span></div>
+          <div class="article-grid">
+            <div class="article-card">
+              <div class="ar-tag">行业观察</div>
+              <div class="ar-title">非遗出海：为什么是苗绣先红了</div>
+              <div class="ar-excerpt">在众多非遗项目中，苗绣为何最早被国际时尚体系"看见"？答案藏在它的视觉语法里。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">苗绣天生具备"可被转译"的视觉语言：浓烈的色彩、饱满的构图、叙事性的纹样，恰好契合当代时尚对"故事感"与"手工价值"的渴求。当快时尚疲于制造雷同，苗绣的不可复制性反而成了稀缺资源。它出海的不是图案，而是一种带着体温的审美——这正是全球消费者愿意为之买单的部分。</div>
+            </div>
+            <div class="article-card">
+              <div class="ar-tag">可持续时尚</div>
+              <div class="ar-title">公平贸易下的绣娘经济</div>
+              <div class="ar-excerpt">当一件绣品能追溯到具体的一位绣娘，手工艺便不再是廉价原料，而是一份被尊重的劳动。</div>
+              <div class="ar-more">展开阅读 →</div>
+              <div class="ar-full">越来越多品牌以公平贸易原则与村寨合作社直连：定价不再压到最低，而是覆盖绣娘的时间与技艺。一位参与合作的绣娘说，从前绣花是"贴补家用"，现在成了"正经事业"。非遗的活态传承，最终要靠让手艺人过上有尊严的生活——商业与守护，本可以不矛盾。</div>
+            </div>
           </div>
         </div>
       </div>
@@ -733,12 +1063,51 @@
   </div>
 </footer>
 
+<!-- ===== Video Lightbox ===== -->
+<div class="video-modal" id="videoModal">
+  <div class="vm-inner">
+    <button class="vm-close" id="vmClose" aria-label="关闭">×</button>
+    <video id="vmVideo" controls poster=""></video>
+    <p class="vm-note" id="vmNote">示例占位：将正式视频文件放入 <b>assets/videos/</b> 目录，并在对应卡片的 <b>data-video</b> 中填写路径，即可在此自动播放。</p>
+  </div>
+</div>
+
 <script>
   document.querySelector('.menu-btn').addEventListener('click', function(){
     document.getElementById('mobileNav').classList.toggle('open');
   });
   document.querySelectorAll('#mobileNav a').forEach(function(a){
     a.addEventListener('click', function(){ document.getElementById('mobileNav').classList.remove('open'); });
+  });
+
+  /* video lightbox */
+  (function(){
+    var modal=document.getElementById('videoModal');
+    var player=document.getElementById('vmVideo');
+    var note=document.getElementById('vmNote');
+    function closeModal(){ modal.classList.remove('open'); player.pause(); player.removeAttribute('src'); player.load(); }
+    document.querySelectorAll('.vc-cover').forEach(function(c){
+      c.addEventListener('click',function(){
+        var src=c.getAttribute('data-video');
+        var poster=c.getAttribute('data-poster')||'';
+        player.poster=poster;
+        if(src){ player.src=src; note.style.display='none'; }
+        else { player.removeAttribute('src'); note.style.display='block'; }
+        modal.classList.add('open');
+        player.load();
+      });
+    });
+    document.getElementById('vmClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+  })();
+
+  /* article expand */
+  document.querySelectorAll('.article-card').forEach(function(a){
+    a.addEventListener('click',function(){
+      a.classList.toggle('open');
+      var m=a.querySelector('.ar-more');
+      if(m) m.textContent=a.classList.contains('open')?'收起 ↑':'展开阅读 →';
+    });
   });
 </script>
 </body>
